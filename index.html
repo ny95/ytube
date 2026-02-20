@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Youtube</title>
+  <meta name="theme-color" content="#ff0000">
+  <meta name="description" content="Youtube launcher">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="youtube-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="youtube-icon.svg">
+</head>
+<body>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+    }
+
+    setTimeout(() => {
+      location.replace('https://youtube.com');
+    }, 1000);
+  </script>
+</body>
+</html>
